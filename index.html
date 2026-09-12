@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>An Le | Cybersecurity Portfolio</title>
+  <style>
+    :root {
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #f5f5f5;
+      color: #111;
+    }
+    header, main, footer {
+      width: min(900px, 92%);
+      margin: 0 auto;
+    }
+    header {
+      padding: 3rem 0 1.5rem;
+    }
+    h1, h2, h3 { line-height: 1.2; }
+    nav a {
+      margin-right: 1rem;
+      color: #111;
+      text-decoration: underline;
+    }
+    a:focus {
+      outline: 3px solid currentColor;
+      outline-offset: 4px;
+    }
+    section {
+      background: #fff;
+      padding: 1.5rem;
+      margin: 1rem 0;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+    }
+    .status {
+      display: inline-block;
+      border: 1px solid #111;
+      border-radius: 999px;
+      padding: 0.2rem 0.6rem;
+      font-weight: bold;
+    }
+    ul { padding-left: 1.25rem; }
+    footer {
+      padding: 1rem 0 3rem;
+      font-size: 0.95rem;
+    }
+    @media (max-width: 600px) {
+      header { padding-top: 2rem; }
+      nav a {
+        display: inline-block;
+        margin-bottom: 0.5rem;
+      }
+      section { padding: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>An Le</h1>
+    <p>Computer Science Student | Career Goal: Cybersecurity</p>
+    <nav aria-label="Portfolio sections">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#project">Project</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="about">
+      <h2>About</h2>
+      <p>I am a Computer Science student at Alvernia University with a career goal in cybersecurity.</p>
+      <p>I also have customer-facing work experience as a cashier at a nail salon, where I receive payments, communicate with customers, book appointments, answer phone calls, check customers in, and handle cash and card transactions.</p>
+    </section>
+
+    <section id="skills">
+      <h2>Skills</h2>
+      <ul>
+        <li>Python basics</li>
+        <li>Command line basics</li>
+        <li>Basic computer skills</li>
+        <li>Problem-solving</li>
+        <li>Teamwork</li>
+        <li>Communication</li>
+        <li>Customer service</li>
+        <li>Cash handling</li>
+        <li>Appointment scheduling</li>
+      </ul>
+    </section>
+
+    <section id="project">
+      <h2>Project</h2>
+      <h3>AI 101 Portfolio Project</h3>
+      <p class="status">In Progress</p>
+      <p>This project organizes my approved facts into a résumé, Markdown, JSON, and a single-file portfolio. The portfolio is being prepared for publication with GitHub Pages.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>This portfolio contains only approved facts and no private contact information.</p>
+  </footer>
+</body>
+</html>
