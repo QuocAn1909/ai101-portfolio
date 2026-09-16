@@ -1,12 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>An Le | Cybersecurity Portfolio</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>An Le — Cybersecurity Portfolio</title>
 
   <style>
+    /* =========================
+       RESET
+    ========================== */
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -18,289 +21,1094 @@
     }
 
     :root {
-      --bg: #07111f;
-      --card: #0d1b2a;
-      --card-light: #122438;
-      --text: #f4f7fb;
-      --muted: #9eb0c3;
-      --accent: #38bdf8;
-      --accent2: #22d3ee;
-      --border: rgba(255,255,255,0.09);
+      --bg: #05070c;
+      --bg-soft: #0a0f18;
+      --panel: rgba(12, 18, 29, 0.74);
+      --panel-strong: rgba(14, 22, 36, 0.94);
 
-      font-family: Arial, Helvetica, sans-serif;
+      --text: #f5f7fb;
+      --muted: #9aa6b5;
+
+      --cyan: #55e6ff;
+      --blue: #6b7cff;
+      --violet: #a26cff;
+
+      --line: rgba(255, 255, 255, 0.08);
+      --line-strong: rgba(255, 255, 255, 0.14);
+
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+
+      --shadow:
+        0 30px 80px rgba(0, 0, 0, 0.42);
+
+      --font:
+        "Segoe UI Variable",
+        "Segoe UI",
+        -apple-system,
+        BlinkMacSystemFont,
+        "Helvetica Neue",
+        Arial,
+        sans-serif;
     }
 
     body {
-      background:
-        radial-gradient(circle at 15% 15%, rgba(56,189,248,0.13), transparent 30%),
-        radial-gradient(circle at 85% 20%, rgba(34,211,238,0.08), transparent 25%),
-        var(--bg);
-
-      color: var(--text);
       min-height: 100vh;
-      line-height: 1.6;
+      font-family: var(--font);
+      color: var(--text);
+      background: var(--bg);
+      overflow-x: hidden;
+      line-height: 1.65;
     }
 
-    .container {
-      width: min(1050px, 90%);
+    a {
+      color: inherit;
+    }
+
+    /* =========================
+       BACKGROUND
+    ========================== */
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -4;
+
+      background:
+        radial-gradient(
+          circle at 15% 15%,
+          rgba(85, 230, 255, 0.16),
+          transparent 28%
+        ),
+        radial-gradient(
+          circle at 85% 18%,
+          rgba(162, 108, 255, 0.15),
+          transparent 30%
+        ),
+        radial-gradient(
+          circle at 55% 80%,
+          rgba(107, 124, 255, 0.12),
+          transparent 32%
+        ),
+        #05070c;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -3;
+
+      background-image:
+        linear-gradient(
+          rgba(255,255,255,0.025) 1px,
+          transparent 1px
+        ),
+        linear-gradient(
+          90deg,
+          rgba(255,255,255,0.025) 1px,
+          transparent 1px
+        );
+
+      background-size: 52px 52px;
+
+      mask-image:
+        linear-gradient(
+          to bottom,
+          rgba(0,0,0,0.9),
+          rgba(0,0,0,0.2)
+        );
+    }
+
+    .ambient {
+      position: fixed;
+      width: 520px;
+      height: 520px;
+      border-radius: 50%;
+      filter: blur(100px);
+      opacity: 0.16;
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    .ambient.one {
+      background: var(--cyan);
+      top: -190px;
+      left: -150px;
+      animation: driftOne 14s ease-in-out infinite alternate;
+    }
+
+    .ambient.two {
+      background: var(--violet);
+      right: -170px;
+      top: 260px;
+      animation: driftTwo 17s ease-in-out infinite alternate;
+    }
+
+    @keyframes driftOne {
+      from {
+        transform: translate(0, 0);
+      }
+      to {
+        transform: translate(90px, 80px);
+      }
+    }
+
+    @keyframes driftTwo {
+      from {
+        transform: translate(0, 0);
+      }
+      to {
+        transform: translate(-80px, 90px);
+      }
+    }
+
+    /* =========================
+       LAYOUT
+    ========================== */
+
+    .shell {
+      width: min(1180px, 92%);
       margin: auto;
     }
 
-    /* NAV */
+    /* =========================
+       NAV
+    ========================== */
+
+    .nav-wrap {
+      position: sticky;
+      top: 18px;
+      z-index: 50;
+      padding-top: 18px;
+    }
 
     nav {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 25px 0;
+
+      padding: 13px 16px 13px 20px;
+
+      border: 1px solid var(--line);
+      border-radius: 18px;
+
+      background:
+        rgba(8, 12, 20, 0.72);
+
+      backdrop-filter: blur(22px);
+
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.28);
     }
 
-    .logo {
-      font-size: 1.3rem;
-      font-weight: bold;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+
+      font-weight: 750;
+      letter-spacing: -0.03em;
     }
 
-    .logo span {
-      color: var(--accent);
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+
+      display: grid;
+      place-items: center;
+
+      border-radius: 11px;
+
+      background:
+        linear-gradient(
+          135deg,
+          var(--cyan),
+          var(--blue),
+          var(--violet)
+        );
+
+      color: #031016;
+      font-weight: 900;
+    }
+
+    .brand-dot {
+      color: var(--cyan);
     }
 
     .nav-links {
       display: flex;
-      gap: 12px;
+      gap: 6px;
     }
 
     .nav-links a {
       text-decoration: none;
       color: var(--muted);
-      padding: 8px 14px;
-      border-radius: 8px;
-      transition: 0.2s;
+
+      padding: 9px 13px;
+      border-radius: 10px;
+
+      font-size: 0.92rem;
+      font-weight: 600;
+
+      transition:
+        color 0.2s ease,
+        background 0.2s ease,
+        transform 0.2s ease;
     }
 
     .nav-links a:hover {
       color: white;
-      background: rgba(255,255,255,0.07);
+      background: rgba(255,255,255,0.06);
+      transform: translateY(-1px);
     }
 
-    a:focus {
-      outline: 3px solid var(--accent);
+    a:focus-visible {
+      outline: 3px solid var(--cyan);
       outline-offset: 4px;
     }
 
-    /* HERO */
+    /* =========================
+       HERO
+    ========================== */
 
     .hero {
-      min-height: 500px;
-      display: flex;
+      position: relative;
+
+      min-height: 720px;
+
+      display: grid;
+      grid-template-columns:
+        minmax(0, 1.35fr)
+        minmax(280px, 0.65fr);
+
+      gap: 50px;
       align-items: center;
-      padding: 70px 0 100px;
+
+      padding:
+        115px 0
+        95px;
     }
 
-    .hero-content {
-      max-width: 780px;
-    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
 
-    .small-title {
-      color: var(--accent);
-      font-weight: bold;
-      letter-spacing: 2px;
+      margin-bottom: 25px;
+
+      padding: 8px 12px;
+
+      border-radius: 999px;
+
+      border:
+        1px solid rgba(85, 230, 255, 0.2);
+
+      background:
+        rgba(85, 230, 255, 0.07);
+
+      color: #a9f5ff;
+
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      font-size: 0.85rem;
-      margin-bottom: 18px;
+    }
+
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--cyan);
+
+      box-shadow:
+        0 0 15px var(--cyan);
     }
 
     h1 {
-      font-size: clamp(3rem, 8vw, 6rem);
-      line-height: 1;
-      margin-bottom: 22px;
+      max-width: 800px;
+
+      font-size:
+        clamp(4rem, 9vw, 7.8rem);
+
+      line-height: 0.91;
+
+      letter-spacing: -0.07em;
+
+      margin-bottom: 30px;
+
+      font-weight: 780;
     }
 
-    h1 span {
-      color: var(--accent);
+    .gradient-name {
+      background:
+        linear-gradient(
+          90deg,
+          #ffffff 0%,
+          #d8fbff 25%,
+          var(--cyan) 48%,
+          var(--blue) 72%,
+          var(--violet) 100%
+        );
+
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
     }
 
-    .hero-description {
-      color: var(--muted);
-      font-size: 1.25rem;
+    .hero-copy {
       max-width: 650px;
-      margin-bottom: 35px;
+
+      color: var(--muted);
+
+      font-size:
+        clamp(1.05rem, 2vw, 1.25rem);
+
+      margin-bottom: 32px;
     }
 
-    .hero-tags {
+    .hero-meta {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
     }
 
-    .hero-tag {
-      background: rgba(56,189,248,0.1);
-      color: #7dd3fc;
-      border: 1px solid rgba(56,189,248,0.25);
-      padding: 9px 15px;
+    .meta-pill {
+      padding: 10px 14px;
+
       border-radius: 999px;
-      font-size: 0.9rem;
+
+      border: 1px solid var(--line);
+
+      background:
+        rgba(255,255,255,0.035);
+
+      color: #d8e1eb;
+
+      font-size: 0.88rem;
+      font-weight: 600;
     }
 
-    /* SECTIONS */
+    /* =========================
+       HERO VISUAL
+    ========================== */
+
+    .hero-visual {
+      position: relative;
+      min-height: 430px;
+
+      display: grid;
+      place-items: center;
+    }
+
+    .orbital-card {
+      position: relative;
+
+      width: min(100%, 390px);
+      aspect-ratio: 1;
+
+      border-radius: 34px;
+
+      border: 1px solid var(--line);
+
+      background:
+        linear-gradient(
+          145deg,
+          rgba(20, 31, 48, 0.82),
+          rgba(8, 13, 23, 0.88)
+        );
+
+      box-shadow:
+        var(--shadow);
+
+      overflow: hidden;
+
+      backdrop-filter: blur(20px);
+    }
+
+    .orbital-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+
+      background:
+        linear-gradient(
+          135deg,
+          rgba(85,230,255,0.12),
+          transparent 35%,
+          rgba(162,108,255,0.11)
+        );
+    }
+
+    .orbital-grid {
+      position: absolute;
+      inset: 0;
+
+      background-image:
+        linear-gradient(
+          rgba(255,255,255,0.035) 1px,
+          transparent 1px
+        ),
+        linear-gradient(
+          90deg,
+          rgba(255,255,255,0.035) 1px,
+          transparent 1px
+        );
+
+      background-size:
+        32px 32px;
+    }
+
+    .orbit {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .orbit.a {
+      width: 240px;
+      height: 240px;
+      top: 75px;
+      left: 75px;
+    }
+
+    .orbit.b {
+      width: 170px;
+      height: 170px;
+      top: 110px;
+      left: 110px;
+      border-color:
+        rgba(85,230,255,0.25);
+    }
+
+    .core {
+      position: absolute;
+
+      width: 92px;
+      height: 92px;
+
+      border-radius: 26px;
+
+      top: 149px;
+      left: 149px;
+
+      background:
+        linear-gradient(
+          135deg,
+          var(--cyan),
+          var(--blue),
+          var(--violet)
+        );
+
+      box-shadow:
+        0 0 45px rgba(85,230,255,0.22);
+    }
+
+    .node {
+      position: absolute;
+      border-radius: 50%;
+
+      background: #d8fbff;
+
+      box-shadow:
+        0 0 20px rgba(85,230,255,0.38);
+    }
+
+    .node.one {
+      width: 12px;
+      height: 12px;
+      top: 60px;
+      left: 190px;
+    }
+
+    .node.two {
+      width: 9px;
+      height: 9px;
+      top: 190px;
+      right: 54px;
+    }
+
+    .node.three {
+      width: 7px;
+      height: 7px;
+      bottom: 62px;
+      left: 115px;
+    }
+
+    .visual-label {
+      position: absolute;
+      left: 24px;
+      bottom: 20px;
+
+      color: var(--muted);
+
+      font-size: 0.77rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    /* =========================
+       SECTION INTRO
+    ========================== */
 
     main {
-      padding-bottom: 80px;
+      padding-bottom: 100px;
     }
 
-    section {
-      margin-bottom: 28px;
-      background: linear-gradient(
-        145deg,
-        rgba(18,36,56,0.93),
-        rgba(10,24,38,0.93)
-      );
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 30px;
 
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 38px;
-      box-shadow: 0 20px 45px rgba(0,0,0,0.18);
+      margin-bottom: 30px;
     }
 
-    section:hover {
-      border-color: rgba(56,189,248,0.25);
-    }
+    .section-kicker {
+      color: var(--cyan);
 
-    .section-number {
-      color: var(--accent);
-      font-size: 0.8rem;
-      font-weight: bold;
-      letter-spacing: 2px;
-      margin-bottom: 8px;
+      font-size: 0.75rem;
+      font-weight: 800;
+
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+
+      margin-bottom: 9px;
     }
 
     h2 {
-      font-size: 2rem;
-      margin-bottom: 22px;
+      font-size:
+        clamp(2rem, 5vw, 3.3rem);
+
+      letter-spacing: -0.045em;
+
+      line-height: 1.05;
     }
 
-    section p {
+    .section-note {
+      max-width: 370px;
+
       color: var(--muted);
-      margin-bottom: 14px;
+
+      text-align: right;
+      font-size: 0.95rem;
     }
 
-    /* ABOUT */
+    /* =========================
+       BENTO
+    ========================== */
 
-    .about-grid {
+    .bento {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 30px;
+
+      grid-template-columns:
+        repeat(12, 1fr);
+
+      gap: 18px;
+
+      margin-bottom: 100px;
     }
 
-    .info-box {
-      padding: 22px;
-      border-radius: 14px;
-      background: rgba(255,255,255,0.035);
-      border: 1px solid var(--border);
+    .card {
+      position: relative;
+
+      overflow: hidden;
+
+      border-radius:
+        var(--radius-xl);
+
+      border:
+        1px solid var(--line);
+
+      background:
+        linear-gradient(
+          145deg,
+          rgba(17, 25, 40, 0.83),
+          rgba(9, 14, 24, 0.88)
+        );
+
+      box-shadow:
+        0 20px 60px rgba(0,0,0,0.22);
+
+      backdrop-filter: blur(18px);
+
+      transition:
+        transform 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
     }
 
-    .info-label {
-      color: var(--accent);
-      font-size: 0.8rem;
+    .card:hover {
+      transform: translateY(-4px);
+
+      border-color:
+        rgba(85,230,255,0.22);
+
+      box-shadow:
+        0 30px 80px rgba(0,0,0,0.28);
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+
+      pointer-events: none;
+
+      background:
+        linear-gradient(
+          135deg,
+          rgba(255,255,255,0.045),
+          transparent 35%
+        );
+    }
+
+    .card-content {
+      position: relative;
+      z-index: 2;
+
+      height: 100%;
+
+      padding: 30px;
+    }
+
+    .card-large {
+      grid-column: span 7;
+      min-height: 340px;
+    }
+
+    .card-side {
+      grid-column: span 5;
+      min-height: 340px;
+    }
+
+    .card-half {
+      grid-column: span 6;
+      min-height: 260px;
+    }
+
+    .card-label {
+      color: var(--muted);
+
+      font-size: 0.74rem;
+      font-weight: 800;
+
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      letter-spacing: 1px;
-      margin-bottom: 7px;
+
+      margin-bottom: 24px;
     }
 
-    .info-value {
-      font-size: 1.1rem;
-      color: white;
+    .card h3 {
+      font-size: 1.8rem;
+      letter-spacing: -0.035em;
+
+      margin-bottom: 16px;
     }
 
-    /* SKILLS */
+    .card p {
+      color: var(--muted);
+      max-width: 640px;
+    }
 
-    .skills-grid {
+    /* ABOUT BIG CARD */
+
+    .quote-line {
+      font-size:
+        clamp(1.8rem, 4vw, 3rem);
+
+      line-height: 1.14;
+
+      letter-spacing: -0.045em;
+
+      max-width: 650px;
+
+      margin-top: 30px;
+    }
+
+    .quote-line span {
+      color: var(--cyan);
+    }
+
+    /* INFO CARD */
+
+    .facts {
+      display: grid;
+      gap: 14px;
+    }
+
+    .fact {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+
+      padding: 14px 0;
+
+      border-bottom:
+        1px solid var(--line);
+    }
+
+    .fact:last-child {
+      border-bottom: 0;
+    }
+
+    .fact-key {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .fact-value {
+      text-align: right;
+      font-weight: 700;
+    }
+
+    /* =========================
+       SKILLS
+    ========================== */
+
+    .skills-wrap {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 11px;
+
+      margin-top: 28px;
     }
 
     .skill {
-      padding: 11px 17px;
-      border-radius: 10px;
-      background: rgba(56,189,248,0.08);
-      border: 1px solid rgba(56,189,248,0.17);
-      color: #dff6ff;
-      transition: 0.2s;
+      position: relative;
+      z-index: 1;
+
+      padding: 11px 15px;
+
+      border-radius: 999px;
+
+      border:
+        1px solid rgba(255,255,255,0.1);
+
+      background:
+        rgba(255,255,255,0.04);
+
+      color: #e9f7fb;
+
+      font-size: 0.88rem;
+      font-weight: 650;
+
+      transition:
+        border-color 0.2s ease,
+        background 0.2s ease,
+        color 0.2s ease;
     }
 
     .skill:hover {
-      transform: translateY(-3px);
-      border-color: var(--accent);
-      background: rgba(56,189,248,0.15);
+      border-color:
+        rgba(85,230,255,0.36);
+
+      background:
+        rgba(85,230,255,0.08);
+
+      color: white;
     }
 
-    /* PROJECT */
+    /* =========================
+       WORK CARD
+    ========================== */
 
-    .project-card {
+    .work-list {
       display: grid;
-      grid-template-columns: 1fr auto;
+      gap: 12px;
+
+      margin-top: 26px;
+    }
+
+    .work-item {
+      position: relative;
+
+      padding-left: 24px;
+
+      color: var(--muted);
+    }
+
+    .work-item::before {
+      content: "";
+      position: absolute;
+
+      left: 0;
+      top: 0.67em;
+
+      width: 7px;
+      height: 7px;
+
+      border-radius: 50%;
+
+      background:
+        var(--cyan);
+
+      box-shadow:
+        0 0 14px rgba(85,230,255,0.4);
+    }
+
+    /* =========================
+       PROJECT
+    ========================== */
+
+    .project {
+      margin-bottom: 100px;
+
+      padding: 36px;
+
+      border-radius:
+        var(--radius-xl);
+
+      border: 1px solid var(--line);
+
+      background:
+        linear-gradient(
+          135deg,
+          rgba(11,17,28,0.9),
+          rgba(19,29,46,0.78)
+        );
+
+      box-shadow:
+        var(--shadow);
+
+      overflow: hidden;
+
+      position: relative;
+    }
+
+    .project::before {
+      content: "";
+      position: absolute;
+
+      width: 500px;
+      height: 500px;
+
+      border-radius: 50%;
+
+      right: -250px;
+      top: -250px;
+
+      background:
+        radial-gradient(
+          circle,
+          rgba(85,230,255,0.13),
+          transparent 68%
+        );
+    }
+
+    .project-top {
+      display: flex;
+      justify-content: space-between;
       gap: 30px;
       align-items: start;
+
+      margin-bottom: 40px;
     }
 
-    .project-card h3 {
-      font-size: 1.4rem;
-      margin-bottom: 10px;
+    .project-number {
+      color: var(--cyan);
+
+      font-size: 0.8rem;
+      font-weight: 800;
+
+      letter-spacing: 0.15em;
     }
 
     .status {
-      display: inline-block;
-      padding: 7px 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+
+      padding: 8px 12px;
+
       border-radius: 999px;
-      background: rgba(34,211,238,0.1);
-      border: 1px solid rgba(34,211,238,0.3);
-      color: #67e8f9;
-      font-weight: bold;
-      font-size: 0.85rem;
-      white-space: nowrap;
+
+      border:
+        1px solid rgba(85,230,255,0.22);
+
+      background:
+        rgba(85,230,255,0.07);
+
+      color: #adf5ff;
+
+      font-size: 0.8rem;
+      font-weight: 700;
     }
 
-    /* FOOTER */
+    .status-dot {
+      width: 7px;
+      height: 7px;
+
+      border-radius: 50%;
+
+      background: var(--cyan);
+
+      box-shadow:
+        0 0 12px var(--cyan);
+    }
+
+    .project-title {
+      font-size:
+        clamp(2.2rem, 6vw, 4.5rem);
+
+      letter-spacing: -0.06em;
+
+      line-height: 1;
+
+      margin-bottom: 20px;
+    }
+
+    .project-description {
+      max-width: 750px;
+
+      color: var(--muted);
+
+      font-size: 1.06rem;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+
+      margin-top: 28px;
+    }
+
+    .project-tag {
+      padding: 8px 11px;
+
+      border-radius: 10px;
+
+      color: #c9d4df;
+
+      border: 1px solid var(--line);
+
+      background:
+        rgba(255,255,255,0.03);
+
+      font-size: 0.82rem;
+    }
+
+    /* =========================
+       FOOTER
+    ========================== */
 
     footer {
-      border-top: 1px solid var(--border);
-      padding: 30px 0 45px;
+      padding:
+        38px 0
+        52px;
+
+      border-top:
+        1px solid var(--line);
+
       color: var(--muted);
-      text-align: center;
-      font-size: 0.9rem;
+
+      display: flex;
+      justify-content: space-between;
+      gap: 25px;
+
+      font-size: 0.88rem;
     }
 
-    /* MOBILE */
+    .footer-name {
+      color: white;
+      font-weight: 700;
+    }
 
-    @media (max-width: 700px) {
+    /* =========================
+       RESPONSIVE
+    ========================== */
+
+    @media (max-width: 900px) {
+
+      .hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+
+      .hero-visual {
+        min-height: 370px;
+      }
+
+      .orbital-card {
+        width: min(390px, 100%);
+      }
+
+      .card-large,
+      .card-side,
+      .card-half {
+        grid-column: 1 / -1;
+      }
+
+      .section-note {
+        display: none;
+      }
+    }
+
+    @media (max-width: 680px) {
+
+      .shell {
+        width: min(94%, 1180px);
+      }
 
       .nav-links {
         display: none;
       }
 
       .hero {
-        min-height: auto;
-        padding: 70px 0;
-      }
-
-      .about-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .project-card {
-        grid-template-columns: 1fr;
-      }
-
-      section {
-        padding: 25px;
+        padding-top: 90px;
       }
 
       h1 {
-        font-size: 3.5rem;
+        font-size:
+          clamp(3.9rem, 18vw, 6rem);
       }
 
-      .hero-description {
-        font-size: 1.05rem;
+      .hero-visual {
+        display: none;
+      }
+
+      .card-content {
+        padding: 24px;
+      }
+
+      .card-large,
+      .card-side,
+      .card-half {
+        min-height: auto;
+      }
+
+      .project {
+        padding: 26px;
+      }
+
+      .project-top {
+        flex-direction: column;
+      }
+
+      footer {
+        flex-direction: column;
+      }
+    }
+
+    /* Reduced motion accessibility */
+
+    @media (prefers-reduced-motion: reduce) {
+
+      html {
+        scroll-behavior: auto;
+      }
+
+      .ambient {
+        animation: none;
+      }
+
+      .card,
+      .skill,
+      .nav-links a {
+        transition: none;
       }
     }
   </style>
@@ -308,46 +1116,102 @@
 
 <body>
 
-  <div class="container">
+  <div class="ambient one"></div>
+  <div class="ambient two"></div>
 
-    <nav>
-      <div class="logo">AN<span>.</span></div>
+  <div class="shell">
 
-      <div class="nav-links">
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
-        <a href="#project">Project</a>
-      </div>
-    </nav>
+    <!-- NAV -->
 
+    <div class="nav-wrap">
+
+      <nav>
+
+        <div class="brand">
+          <div class="brand-mark">A</div>
+          <div>An Le<span class="brand-dot">.</span></div>
+        </div>
+
+        <div class="nav-links">
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#project">Project</a>
+        </div>
+
+      </nav>
+
+    </div>
+
+
+    <!-- HERO -->
 
     <header class="hero">
 
-      <div class="hero-content">
+      <div>
 
-        <div class="small-title">
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
           Computer Science Student
         </div>
 
         <h1>
-          An <span>Le.</span>
+          Building toward
+          <span class="gradient-name">
+            cybersecurity.
+          </span>
         </h1>
 
-        <p class="hero-description">
-          Computer Science student at Alvernia University
-          with a career goal in cybersecurity.
+        <p class="hero-copy">
+          I am An Le, a Computer Science student at
+          Alvernia University with a career goal in cybersecurity.
         </p>
 
-        <div class="hero-tags">
-          <span class="hero-tag">Computer Science</span>
-          <span class="hero-tag">Cybersecurity</span>
-          <span class="hero-tag">Python</span>
-          <span class="hero-tag">Command Line</span>
+        <div class="hero-meta">
+
+          <span class="meta-pill">
+            Alvernia University
+          </span>
+
+          <span class="meta-pill">
+            Computer Science
+          </span>
+
+          <span class="meta-pill">
+            Cybersecurity
+          </span>
+
+        </div>
+
+      </div>
+
+
+      <!-- Decorative tech visual -->
+
+      <div class="hero-visual">
+
+        <div class="orbital-card">
+
+          <div class="orbital-grid"></div>
+
+          <div class="orbit a"></div>
+          <div class="orbit b"></div>
+
+          <div class="core"></div>
+
+          <div class="node one"></div>
+          <div class="node two"></div>
+          <div class="node three"></div>
+
+          <div class="visual-label">
+            CS / CYBERSECURITY
+          </div>
+
         </div>
 
       </div>
 
     </header>
+
 
 
     <main>
@@ -356,110 +1220,378 @@
 
       <section id="about">
 
-        <div class="section-number">01 / ABOUT</div>
-        <h2>About Me</h2>
+        <div class="section-head">
 
-        <p>
-          I am a Computer Science student at Alvernia University
-          with a career goal in cybersecurity.
-        </p>
+          <div>
+            <div class="section-kicker">
+              01 — Profile
+            </div>
 
-        <p>
-          I also have customer-facing work experience as a cashier
-          at a nail salon, where I receive payments, communicate with
-          customers, book appointments, answer phone calls, check
-          customers in, and handle cash and card transactions.
-        </p>
-
-        <div class="about-grid">
-
-          <div class="info-box">
-            <div class="info-label">University</div>
-            <div class="info-value">Alvernia University</div>
+            <h2>
+              About
+            </h2>
           </div>
 
-          <div class="info-box">
-            <div class="info-label">Field</div>
-            <div class="info-value">Computer Science</div>
-          </div>
-
-          <div class="info-box">
-            <div class="info-label">Career Goal</div>
-            <div class="info-value">Cybersecurity</div>
-          </div>
-
-          <div class="info-box">
-            <div class="info-label">Experience</div>
-            <div class="info-value">Customer Service</div>
+          <div class="section-note">
+            A concise view of my education,
+            career direction, and experience.
           </div>
 
         </div>
 
+
+        <div class="bento">
+
+          <!-- BIG INTRO -->
+
+          <article class="card card-large">
+
+            <div class="card-content">
+
+              <div class="card-label">
+                Introduction
+              </div>
+
+              <div class="quote-line">
+                Computer Science student
+                focused on building
+                <span>
+                  technical skills
+                </span>
+                for a future in cybersecurity.
+              </div>
+
+            </div>
+
+          </article>
+
+
+          <!-- FACTS -->
+
+          <article class="card card-side">
+
+            <div class="card-content">
+
+              <div class="card-label">
+                Quick facts
+              </div>
+
+              <div class="facts">
+
+                <div class="fact">
+
+                  <span class="fact-key">
+                    University
+                  </span>
+
+                  <span class="fact-value">
+                    Alvernia University
+                  </span>
+
+                </div>
+
+
+                <div class="fact">
+
+                  <span class="fact-key">
+                    Major
+                  </span>
+
+                  <span class="fact-value">
+                    Computer Science
+                  </span>
+
+                </div>
+
+
+                <div class="fact">
+
+                  <span class="fact-key">
+                    Career goal
+                  </span>
+
+                  <span class="fact-value">
+                    Cybersecurity
+                  </span>
+
+                </div>
+
+
+                <div class="fact">
+
+                  <span class="fact-key">
+                    Experience
+                  </span>
+
+                  <span class="fact-value">
+                    Customer Service
+                  </span>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </article>
+
+
+          <!-- WORK -->
+
+          <article class="card card-half">
+
+            <div class="card-content">
+
+              <div class="card-label">
+                Work experience
+              </div>
+
+              <h3>
+                Customer-facing experience
+              </h3>
+
+              <p>
+                I have work experience as a cashier
+                at a nail salon.
+              </p>
+
+              <div class="work-list">
+
+                <div class="work-item">
+                  Receive payments
+                </div>
+
+                <div class="work-item">
+                  Communicate with customers
+                </div>
+
+                <div class="work-item">
+                  Book appointments
+                </div>
+
+                <div class="work-item">
+                  Answer phone calls
+                </div>
+
+                <div class="work-item">
+                  Check customers in
+                </div>
+
+                <div class="work-item">
+                  Handle cash and card transactions
+                </div>
+
+              </div>
+
+            </div>
+
+          </article>
+
+
+          <!-- FOCUS -->
+
+          <article class="card card-half">
+
+            <div class="card-content">
+
+              <div class="card-label">
+                Direction
+              </div>
+
+              <h3>
+                Cybersecurity
+              </h3>
+
+              <p>
+                My career goal is to build a future
+                in cybersecurity while continuing
+                my Computer Science education.
+              </p>
+
+            </div>
+
+          </article>
+
+        </div>
+
       </section>
+
 
 
       <!-- SKILLS -->
 
       <section id="skills">
 
-        <div class="section-number">02 / SKILLS</div>
-        <h2>Skills</h2>
+        <div class="section-head">
 
-        <div class="skills-grid">
+          <div>
 
-          <span class="skill">Python Basics</span>
-          <span class="skill">Command Line Basics</span>
-          <span class="skill">Basic Computer Skills</span>
-          <span class="skill">Problem Solving</span>
-          <span class="skill">Teamwork</span>
-          <span class="skill">Communication</span>
-          <span class="skill">Customer Service</span>
-          <span class="skill">Cash Handling</span>
-          <span class="skill">Appointment Scheduling</span>
+            <div class="section-kicker">
+              02 — Capabilities
+            </div>
+
+            <h2>
+              Skills
+            </h2>
+
+          </div>
+
+          <div class="section-note">
+            Technical basics and transferable
+            skills from school and work.
+          </div>
+
+        </div>
+
+
+        <div class="card">
+
+          <div class="card-content">
+
+            <div class="skills-wrap">
+
+              <span class="skill">
+                Python Basics
+              </span>
+
+              <span class="skill">
+                Command Line Basics
+              </span>
+
+              <span class="skill">
+                Basic Computer Skills
+              </span>
+
+              <span class="skill">
+                Problem Solving
+              </span>
+
+              <span class="skill">
+                Teamwork
+              </span>
+
+              <span class="skill">
+                Communication
+              </span>
+
+              <span class="skill">
+                Customer Service
+              </span>
+
+              <span class="skill">
+                Cash Handling
+              </span>
+
+              <span class="skill">
+                Appointment Scheduling
+              </span>
+
+            </div>
+
+          </div>
 
         </div>
 
       </section>
+
 
 
       <!-- PROJECT -->
 
       <section id="project">
 
-        <div class="section-number">03 / PROJECT</div>
-        <h2>Current Project</h2>
-
-        <div class="project-card">
+        <div class="section-head">
 
           <div>
 
-            <h3>AI 101 Portfolio Project</h3>
+            <div class="section-kicker">
+              03 — Selected work
+            </div>
 
-            <p>
-              This project organizes my approved facts into a résumé,
-              Markdown, JSON, and a single-file portfolio.
-            </p>
-
-            <p>
-              The portfolio is being prepared for publication
-              with GitHub Pages.
-            </p>
+            <h2>
+              Project
+            </h2>
 
           </div>
 
-          <span class="status">In Progress</span>
-
         </div>
+
+
+        <article class="project">
+
+          <div class="project-top">
+
+            <div class="project-number">
+              PROJECT / 001
+            </div>
+
+            <div class="status">
+
+              <span class="status-dot"></span>
+
+              In Progress
+
+            </div>
+
+          </div>
+
+
+          <h3 class="project-title">
+            AI 101 Portfolio
+          </h3>
+
+
+          <p class="project-description">
+            This project organizes my approved facts
+            into a résumé, Markdown, JSON,
+            and a single-file portfolio.
+            The portfolio is being prepared for
+            publication with GitHub Pages.
+          </p>
+
+
+          <div class="project-tags">
+
+            <span class="project-tag">
+              HTML
+            </span>
+
+            <span class="project-tag">
+              GitHub Pages
+            </span>
+
+            <span class="project-tag">
+              Markdown
+            </span>
+
+            <span class="project-tag">
+              JSON
+            </span>
+
+          </div>
+
+        </article>
 
       </section>
 
     </main>
 
 
+    <!-- FOOTER -->
+
     <footer>
-      <p>
-        Designed as part of my AI 101 portfolio project.
-      </p>
+
+      <div>
+        <span class="footer-name">
+          An Le
+        </span>
+        · Computer Science Portfolio
+      </div>
+
+      <div>
+        Built for AI 101
+      </div>
+
     </footer>
 
   </div>
