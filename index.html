@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>An Le — Cybersecurity Portfolio</title>
+  <title>An Le | AI 101 Portfolio</title>
 
   <style>
 
@@ -1556,7 +1556,8 @@
 
     }
 
-  </style>
+  .pf-projects{margin-block:3rem 5rem}.pf-projects h2{margin:.4rem 0 1rem}.pf-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem}.pf-card{display:grid;min-width:0;align-content:start;gap:1rem;border:1px solid #32405b;border-radius:1.25rem;padding:clamp(1rem,3vw,1.6rem);background:#111a2b;color:#e4eaf4}.pf-card.featured{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:1.2rem;background:#131f32}.pf-card h3{font-size:clamp(1.4rem,3vw,2.4rem);margin:.25rem 0}.pf-card h4{font-size:1.2rem;margin:0}.pf-kicker{letter-spacing:.12em;font-weight:700;font-size:.76rem;color:#8bd9ff}.pf-card p,.pf-card li{line-height:1.7}.pf-card p+p{margin-top:.8rem}.pf-card ul{margin-left:1.25rem}.pf-card li+li{margin-top:.55rem}.pf-link{display:inline-block;border:1px solid #85d8ff;border-radius:10px;padding:.6rem .85rem;margin-top:.65rem;color:#91deff;text-decoration:none}.pf-link:focus-visible{outline:3px solid #fff;outline-offset:4px}.pf-link:hover{text-decoration:underline}.pf-muted,figcaption{font-size:.9rem;color:#abb9ce}.pf-media video,.pf-media img,.pf-read img{width:100%;height:auto;display:block;border-radius:.65rem;background:#090f19}.pf-read{max-width:75ch}.featured .pf-read{grid-column:1/-1}.pf-read figure{margin:1rem 0}.pf-read figcaption{margin-top:.45rem}@media(max-width:720px){.pf-grid,.pf-card.featured{grid-template-columns:1fr}}
+</style>
 </head>
 
 
@@ -1619,7 +1620,7 @@
           </a>
 
           <a href="#project">
-            Project
+            Projects
           </a>
 
         </div>
@@ -1721,6 +1722,18 @@
 
 
     <main>
+<section id="project" class="pf-projects">
+<p class="pf-kicker">AI 101 · SELECTED WORK</p><h2>Projects</h2>
+<article class="pf-card featured" id="street-life"><div class="pf-copy"><p class="pf-kicker">01 / FEATURED GAME</p><h3>Vietnam: Street Life</h3><p>A third-person game inspired by everyday life in Huế.</p><a class="pf-link" href="https://quocan1909.github.io/Vietnam-Street-Life/">Play it <span aria-hidden="true">↗</span></a><p class="pf-muted">Desktop game: keyboard and mouse. Watch the clip on your phone.</p></div>
+<div class="pf-media"><video controls playsinline preload="metadata" poster="street-life.jpg" aria-label="Vietnam: Street Life gameplay, 30 seconds" src="street-life.mp4"></video><p class="pf-muted">30-second gameplay clip, muted for this portfolio.</p></div>
+<div class="pf-read"><h4>How I made it</h4><p>I grew up in Huế, and I wanted to make a browser game that felt like hanging out in a Vietnamese neighborhood. I wanted players to ride a motorbike, eat at a street shop, or play football and billiards instead of just reading dialogue. The town is fictional, but the activities are based on things I remember doing. I decided that players should be able to pick their own missions instead of unlocking them in a fixed order. The basic loop was to explore, choose an activity or an errand, earn in-game money, and decide what to do next.</p><p>I wrote down the core loop and controls in a game design document. The task list breaks the game into parts such as movement, collisions, shops, missions, and the map, with a check for each part. I used Claude to assist with implementation and ChatGPT to organize the ideas and make the requests more specific. I chose the setting and the activities, played the game, and pointed out details that didn't match what I had in mind.</p><p>For example, at one point holding Shift looked like walking faster instead of running. I asked for a separate running animation. I also flagged overlapping map labels, dark daytime lighting, and a spot where the stairs were hard to use. Those checks mattered more than adding another building. A classmate spotted that the road surface looked white and that players could not change their clothes. I fixed the road appearance and restored the outfit-changing feature. The earliest one-shot build wasn't preserved separately, so the design and revision notes are the evidence I can show. The clip above is from the submitted gameplay package.</p>
+<figure><img src="street-life-pipeline.svg" alt="Game design document, agent tasks with browser acceptance checks, development testing and revisions, then the submitted browser build. The distinct first one-shot build was not recovered." width="920" height="460" loading="lazy"><figcaption>Pipeline summary based on the submitted GDD and task list.</figcaption></figure>
+<p><strong>AI use:</strong> Claude helped implement the game. ChatGPT helped with planning and organizing the portfolio. I chose the setting and features and identified problems during development.</p><p><strong>What I'd do next:</strong> Watch a new player try to find one activity without coaching, then fix whatever kept them from getting started. Test touch controls and performance before expanding the town.</p></div></article>
+<div class="pf-grid">
+<article class="pf-card" id="new-mission"><div class="pf-copy"><p class="pf-kicker">02 / AI SHORT FILM</p><h3>New Mission</h3><p>A fictional student veteran's first days on campus.</p><a class="pf-link" href="new-mission.mp4">Open the short film <span aria-hidden="true">↗</span></a></div><div class="pf-media"><video controls playsinline preload="metadata" poster="new-mission.jpg" aria-label="New Mission, 31-second short film with on-screen captions" src="new-mission.mp4"></video><p class="pf-muted">31 seconds. Captions on screen; music only, no dialogue.</p></div><div class="pf-read"><p>New Mission is a 31-second short film about a fictional student veteran starting college. It begins with military boots and sneakers, then moves into a classroom where someone makes room for him. Later he leads a study group, and the film closes with the students walking together. I wanted the welcome to be something small that people could recognize in their own lives.</p><p>I selected the story and reviewed the first edit. One thing I caught was a caption that sat too high and covered faces in the study-group scene. I asked for it to be smaller and lower without changing the shot. Seeing the faces made the moment clearer. The final card identifies the film as an imagined concept.</p><p><strong>AI use:</strong> ChatGPT generated the fictional images and keyframes. OpenCV and FFmpeg were used for the edit. No real person's face or voice was used in the submitted short.</p><p><strong>What I'd do next:</strong> Check the captions and motion on a phone as soon as I have a rough cut.</p></div></article>
+<article class="pf-card" id="redesign"><div class="pf-copy"><p class="pf-kicker">03 / WEBSITE REDESIGN</p><h3>Alvernia Redesign</h3><p>An independent student concept, not the university's official site.</p><a class="pf-link" href="alvernia.html">Open the website demo <span aria-hidden="true">↗</span></a></div><div class="pf-media"><img src="alvernia-preview.svg" alt="Illustrated preview of the Alvernia student concept with the Discover Alvernia heading" width="768" height="432" loading="lazy"></div><div class="pf-read"><p>The Alvernia redesign was a class concept for students who want to find a major, plan a visit, or explore campus without going through a long menu. I went with a dark burgundy design and grouped the homepage around tasks. The demo includes a filter for sample programs, a campus explorer, a visit checklist, and a sample cost calculator.</p><p>I reviewed several versions and flagged a specific problem in the Visit or Apply section: white text was getting lost against the background. I asked for a dark fallback so the text would still be readable if a photo did not load. This public demo uses original placeholder illustrations instead of the university logo and campus photos. The sample programs and costs are illustrative; the FAQ is rule-based.</p><p><strong>AI use:</strong> ChatGPT helped with the HTML, CSS, JavaScript, and revisions. I gave feedback on the design and called out contrast issues.</p><p><strong>What I'd do next:</strong> Ask another student to find the visit checklist on a phone, without telling them which button to tap.</p></div></article>
+</div></section>
+<section id="ai-use" class="pf-projects"><p class="pf-kicker">ABOUT &amp; AI USE</p><h2>How I work</h2><div class="pf-card pf-copy"><p>I'm An Le, a Computer Science student at Alvernia University interested in cybersecurity. I also enjoy making games and short films because they give me a reason to try new tools and see what actually works. Vietnam: Street Life comes from everyday things I remember growing up in Huế. I use AI for brainstorming, writing prompts, generating fictional visuals, and helping with code. I decide what should go into the project, review the results, and test the parts people will actually use. If a claim needs a source, I check the original instead of trusting the wording. I don't paste passwords or other people's private information into AI tools. On this site I explain what AI helped with and what decisions I made.</p><h3>Résumé highlights</h3><ul><li>Designed a third-person browser game inspired by everyday life in Huế, with open-choice missions and a playable demo.</li><li>Wrote design notes and acceptance checks for movement, shop interactions, and navigation.</li><li>Produced a captioned 31-second AI-assisted short and revised caption placement after reviewing the first edit.</li><li>Iterated on an interactive campus website concept, focusing on task-based navigation and contrast.</li></ul></div></section>
 
 
       <!-- ABOUT -->
@@ -2052,93 +2065,7 @@
 
       <!-- PROJECT -->
 
-      <section id="project">
-
-        <div class="section-header">
-
-          <div>
-
-            <div class="section-small">
-              03 — Selected Work
-            </div>
-
-            <h2>
-              Project
-            </h2>
-
-          </div>
-
-        </div>
-
-
-
-        <article class="project">
-
-
-          <div class="project-top">
-
-            <div class="project-number">
-              PROJECT / 001
-            </div>
-
-
-            <div class="status">
-
-              <span class="status-dot"></span>
-
-              In Progress
-
-            </div>
-
-          </div>
-
-
-
-          <h3 class="project-title">
-
-            AI 101 Portfolio
-
-          </h3>
-
-
-
-          <p class="project-description">
-
-            This project organizes my approved facts
-            into a résumé, Markdown, JSON,
-            and a single-file portfolio.
-
-            The portfolio is being prepared
-            for publication with GitHub Pages.
-
-          </p>
-
-
-
-          <div class="project-tags">
-
-            <span class="project-tag">
-              HTML
-            </span>
-
-            <span class="project-tag">
-              GitHub Pages
-            </span>
-
-            <span class="project-tag">
-              Markdown
-            </span>
-
-            <span class="project-tag">
-              JSON
-            </span>
-
-          </div>
-
-
-        </article>
-
-      </section>
+      
 
 
     </main>
@@ -2260,3 +2187,4 @@
 
 </body>
 </html>
+
